@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../providers/favorite_provider.dart';
 import '../providers/nav_provider.dart';
 import 'favorite_screen.dart';
 import 'home_screen.dart';
@@ -16,24 +17,28 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Tab aktif sekarang disimpan di NavProvider, bukan setState.
     final nav = context.watch<NavProvider>();
+    final favCount = context.select<FavoriteProvider, int>((f) => f.count);
 
     return Scaffold(
       body: _screens[nav.index],
       bottomNavigationBar: NavigationBar(
         selectedIndex: nav.index,
         onDestinationSelected: nav.go,
-        destinations: const [
-          NavigationDestination(
+        destinations: [
+          const NavigationDestination(
             icon: Icon(Icons.catching_pokemon_outlined),
             label: 'Pokédex',
           ),
           NavigationDestination(
-            icon: Icon(Icons.favorite_border),
+            icon: Badge(
+              isLabelVisible: favCount > 0,
+              label: Text('$favCount'),
+              child: const Icon(Icons.favorite_border),
+            ),
             label: 'Favorit',
           ),
-          NavigationDestination(
+          const NavigationDestination(
             icon: Icon(Icons.person_outline),
             label: 'Profil',
           ),
