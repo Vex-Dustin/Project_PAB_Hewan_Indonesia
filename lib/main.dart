@@ -5,7 +5,7 @@ import 'providers/auth_provider.dart';
 import 'providers/favorite_provider.dart';
 import 'providers/nav_provider.dart';
 import 'providers/theme_provider.dart';
-import 'screens/main_screen.dart';
+import 'screens/auth_gate.dart';
 
 void main() {
   runApp(
@@ -45,7 +45,7 @@ class FaunaDexApp extends StatelessWidget {
         useMaterial3: true,
         brightness: Brightness.dark,
       ),
-      home: const MainScreen(),
+      home: const AuthGate(),
     );
   }
 }

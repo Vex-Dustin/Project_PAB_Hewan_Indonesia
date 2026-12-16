@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
+import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -160,6 +161,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         CircularProgressIndicator(strokeWidth: 2),
                       )
                           : const Text('Masuk'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const SignUpScreen()),
+                      ),
+                      child: const Text('Belum punya akun? Daftar'),
                     ),
                   ],
                 ),
