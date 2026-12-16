@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() {
   runApp(const FaunaDexApp());
@@ -17,7 +17,7 @@ class FaunaDexApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFF2E7D32),
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: const MainScreen(),
     );
   }
 }
