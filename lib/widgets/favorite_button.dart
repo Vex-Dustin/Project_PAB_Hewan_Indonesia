@@ -22,10 +22,22 @@ class FavoriteButton extends StatelessWidget {
           onTap: () => favProvider.toggleFavorite(animalId),
           child: Padding(
             padding: const EdgeInsets.all(4.0),
-            child: Icon(
-              isFav ? Icons.favorite : Icons.favorite_border,
-              color: isFav ? Colors.redAccent : Colors.grey,
-              size: size,
+            // Hati "membal" saat berganti status
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 280),
+              transitionBuilder: (child, animation) => ScaleTransition(
+                scale: CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.elasticOut,
+                ),
+                child: child,
+              ),
+              child: Icon(
+                isFav ? Icons.favorite : Icons.favorite_border,
+                key: ValueKey(isFav),
+                color: isFav ? Colors.redAccent : Colors.grey,
+                size: size,
+              ),
             ),
           ),
         );

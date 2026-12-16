@@ -6,6 +6,7 @@ import '../screens/detail_screen.dart';
 import '../utils/category_style.dart';
 import 'animal_circle.dart';
 import 'favorite_button.dart';
+import 'motion.dart';
 import 'note_section.dart';
 
 /// Kartu satwa favorit: info satwa di atas, kotak catatan kesan di bawahnya.
@@ -29,7 +30,7 @@ class FavoriteNoteCard extends StatelessWidget {
           InkWell(
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => DetailScreen(animal: animal)),
+              fadeSlideRoute(DetailScreen(animal: animal)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
