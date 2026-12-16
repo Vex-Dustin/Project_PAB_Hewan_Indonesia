@@ -6,6 +6,7 @@ import '../screens/detail_screen.dart';
 import '../utils/category_style.dart';
 import 'animal_circle.dart';
 import 'favorite_button.dart';
+import 'motion.dart';
 
 class AnimalCard extends StatelessWidget {
   final Animal animal;
@@ -18,10 +19,10 @@ class AnimalCard extends StatelessWidget {
     final style = categoryStyle(animal.category);
     final formattedNum = 'No.${number.toString().padLeft(4, '0')}';
 
-    return GestureDetector(
+    return TapScale(
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => DetailScreen(animal: animal)),
+        fadeSlideRoute(DetailScreen(animal: animal)),
       ),
       child: Card(
         elevation: 1.5,

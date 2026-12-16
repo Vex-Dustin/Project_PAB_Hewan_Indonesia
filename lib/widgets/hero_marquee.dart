@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import '../models/animal.dart';
 import '../screens/detail_screen.dart';
 import 'animal_circle.dart';
+import 'motion.dart';
 
 /// Baris atas bergerak ke KANAN, baris bawah ke KIRI (terus-menerus),
 /// dan lingkaran besar di tengah berganti satwa otomatis tiap 3 detik.
@@ -64,10 +65,7 @@ class _HeroMarqueeState extends State<HeroMarquee>
   }
 
   void _open(Animal animal) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => DetailScreen(animal: animal)),
-    );
+    Navigator.push(context, fadeSlideRoute(DetailScreen(animal: animal)));
   }
 
   /// reverse: true  -> isi bergerak ke kanan

@@ -8,6 +8,7 @@ import '../widgets/category_filter.dart';
 import '../widgets/dex_toolbar.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/hero_marquee.dart';
+import '../widgets/motion.dart';
 import '../widgets/search_field.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -115,7 +116,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   sliver: SliverGrid(
                     gridDelegate: animalGridDelegate,
                     delegate: SliverChildBuilderDelegate(
-                          (context, index) => AnimalCard(animal: list[index]),
+                          (context, index) {
+                        final animal = list[index];
+                        // Kartu muncul bertahap (fade + naik)
+                        return FadeSlideIn(
+                          key: ValueKey(animal.id),
+                          delay: Duration(milliseconds: (index % 8) * 50),
+                          child: AnimalCard(animal: animal),
+                        );
+                      },
                       childCount: list.length,
                     ),
                   ),
