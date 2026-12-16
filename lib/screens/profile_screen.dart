@@ -5,6 +5,7 @@ import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
 import '../providers/nav_provider.dart';
 import '../providers/theme_provider.dart';
+import '../widgets/category_sheet.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/stat_card.dart';
 import 'edit_profile_screen.dart';
@@ -84,6 +85,11 @@ class ProfileScreen extends StatelessWidget {
                   value: '$totalAnimals',
                   icon: Icons.pets,
                   color: Colors.green,
+                  // Buka Pokédex tanpa filter
+                  onTap: () {
+                    animalProvider.setCategory('Semua');
+                    context.read<NavProvider>().go(0);
+                  },
                 ),
                 const SizedBox(width: 10),
                 StatCard(
@@ -91,6 +97,7 @@ class ProfileScreen extends StatelessWidget {
                   value: '$totalFavorites',
                   icon: Icons.favorite,
                   color: Colors.redAccent,
+                  onTap: () => context.read<NavProvider>().go(1),
                 ),
                 const SizedBox(width: 10),
                 StatCard(
@@ -98,6 +105,7 @@ class ProfileScreen extends StatelessWidget {
                   value: '$totalCategories',
                   icon: Icons.category,
                   color: Colors.blueAccent,
+                  onTap: () => showCategorySheet(context),
                 ),
               ],
             ),
