@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import '../models/animal.dart';
+import '../utils/constants.dart';
+import '../widgets/animal_card.dart';
 import '../widgets/app_logo.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -41,14 +43,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : ListView.builder(
+          : GridView.builder(
+        padding: const EdgeInsets.all(12),
+        gridDelegate: animalGridDelegate,
         itemCount: _animals.length,
         itemBuilder: (context, index) {
-          final animal = _animals[index];
-          return ListTile(
-            title: Text(animal.name),
-            subtitle: Text(animal.scientificName),
-          );
+          return AnimalCard(animal: _animals[index]);
         },
       ),
     );
