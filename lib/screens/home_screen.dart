@@ -1,27 +1,55 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import '../models/animal.dart';
+import '../widgets/app_logo.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<Animal> _animals = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAnimals();
+  }
+
+  // Membaca file JSON dari assets, lalu mengubahnya menjadi List<Animal>.
+  Future<void> _loadAnimals() async {
+    final raw = await rootBundle.loadString('assets/data/animals.json');
+    final data = json.decode(raw) as List;
+    setState(() {
+      _animals = data
+          .map((e) => Animal.fromJson(e as Map<String, dynamic>))
+          .toList();
+      _isLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('FaunaDex'),
+        title: const AppLogo(height: 44),
       ),
-      body: const Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Pokédex',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
-            ),
-            SizedBox(height: 8),
-            Text('Ensiklopedia satwa endemik Indonesia.'),
-          ],
-        ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView.builder(
+        itemCount: _animals.length,
+        itemBuilder: (context, index) {
+          final animal = _animals[index];
+          return ListTile(
+            title: Text(animal.name),
+            subtitle: Text(animal.scientificName),
+          );
+        },
       ),
     );
   }
