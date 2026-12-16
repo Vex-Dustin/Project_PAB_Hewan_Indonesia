@@ -17,7 +17,12 @@ void main() {
         ),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => NavProvider()),
-        ChangeNotifierProvider(create: (_) => FavoriteProvider()),
+        // Favorit disimpan per akun: provider ini "mendengarkan" AuthProvider
+        // dan memuat ulang datanya saat akun berganti.
+        ChangeNotifierProxyProvider<AuthProvider, FavoriteProvider>(
+          create: (_) => FavoriteProvider(),
+          update: (_, auth, favorite) => favorite!..bindUser(auth.user?.id),
+        ),
       ],
       child: const FaunaDexApp(),
     ),
