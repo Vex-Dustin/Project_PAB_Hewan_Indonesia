@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/animal_provider.dart';
+import 'providers/favorite_provider.dart';
 import 'providers/nav_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/main_screen.dart';
@@ -14,6 +15,7 @@ void main() {
         ),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => NavProvider()),
+        ChangeNotifierProvider(create: (_) => FavoriteProvider()),
       ],
       child: const FaunaDexApp(),
     ),

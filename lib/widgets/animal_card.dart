@@ -5,6 +5,7 @@ import '../providers/animal_provider.dart';
 import '../screens/detail_screen.dart';
 import '../utils/category_style.dart';
 import 'animal_circle.dart';
+import 'favorite_button.dart';
 
 class AnimalCard extends StatelessWidget {
   final Animal animal;
@@ -57,6 +58,8 @@ class AnimalCard extends StatelessWidget {
                           style: const TextStyle(fontSize: 12),
                         ),
                       ),
+                      const SizedBox(width: 4),
+                      FavoriteButton(animalId: animal.id, size: 18),
                     ],
                   ),
                 ],

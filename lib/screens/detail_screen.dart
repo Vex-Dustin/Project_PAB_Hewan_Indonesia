@@ -3,6 +3,7 @@ import '../models/animal.dart';
 import '../utils/category_style.dart';
 import '../widgets/animal_circle.dart';
 import '../widgets/conservation_badge.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/info_tile.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -17,6 +18,12 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(animal.name),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: FavoriteButton(animalId: animal.id, size: 26),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

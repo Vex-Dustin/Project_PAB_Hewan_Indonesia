@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/nav_provider.dart';
+import 'favorite_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 
@@ -9,7 +10,7 @@ class MainScreen extends StatelessWidget {
 
   static const List<Widget> _screens = [
     HomeScreen(),
-    Center(child: Text('Favorit')),
+    FavoriteScreen(),
     ProfileScreen(),
   ];
 
