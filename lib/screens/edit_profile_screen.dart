@@ -73,12 +73,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               final isSelected = emoji == _selectedEmoji;
               return GestureDetector(
                 onTap: () => setState(() => _selectedEmoji = emoji),
-                child: CircleAvatar(
-                  radius: 28,
-                  backgroundColor: isSelected
-                      ? Theme.of(context).colorScheme.primary
-                      : Colors.grey.withValues(alpha: 0.2),
-                  child: Text(emoji, style: const TextStyle(fontSize: 26)),
+                child: AnimatedScale(
+                  scale: isSelected ? 1.12 : 1,
+                  duration: const Duration(milliseconds: 180),
+                  child: CircleAvatar(
+                    radius: 28,
+                    backgroundColor: isSelected
+                        ? Theme.of(context).colorScheme.primary
+                        : Colors.grey.withValues(alpha: 0.2),
+                    child: Text(emoji, style: const TextStyle(fontSize: 26)),
+                  ),
                 ),
               );
             }).toList(),

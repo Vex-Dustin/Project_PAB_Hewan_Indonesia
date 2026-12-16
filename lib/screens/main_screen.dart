@@ -21,14 +21,22 @@ class MainScreen extends StatelessWidget {
     final favCount = context.select<FavoriteProvider, int>((f) => f.count);
 
     return Scaffold(
-      body: _screens[nav.index],
+      // Pergantian tab memudar halus
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: KeyedSubtree(
+          key: ValueKey(nav.index),
+          child: _screens[nav.index],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: nav.index,
         onDestinationSelected: nav.go,
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.catching_pokemon_outlined),
-            label: 'Pokédex',
+            selectedIcon: Icon(Icons.catching_pokemon),
+            label: 'Faunadex',
           ),
           NavigationDestination(
             icon: Badge(
@@ -36,10 +44,16 @@ class MainScreen extends StatelessWidget {
               label: Text('$favCount'),
               child: const Icon(Icons.favorite_border),
             ),
+            selectedIcon: Badge(
+              isLabelVisible: favCount > 0,
+              label: Text('$favCount'),
+              child: const Icon(Icons.favorite),
+            ),
             label: 'Favorit',
           ),
           const NavigationDestination(
             icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
             label: 'Profil',
           ),
         ],
