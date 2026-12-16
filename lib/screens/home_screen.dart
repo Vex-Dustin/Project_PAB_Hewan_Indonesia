@@ -7,6 +7,7 @@ import '../widgets/app_logo.dart';
 import '../widgets/category_filter.dart';
 import '../widgets/dex_toolbar.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/hero_marquee.dart';
 import '../widgets/search_field.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,7 +18,23 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final _scrollController = ScrollController();
   bool _showSearch = false;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeOutCubic,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
         toolbarHeight: 64,
         titleSpacing: 16,
         centerTitle: false,
-        title: const AppLogo(height: 44),
+        // Logo menggantikan teks judul. Ketuk logo untuk kembali ke atas.
+        title: AppLogo(height: 44, onTap: _scrollToTop),
       ),
       body: Consumer<AnimalProvider>(
         builder: (context, provider, child) {
@@ -37,7 +55,19 @@ class _HomeScreenState extends State<HomeScreen> {
           final list = provider.filtered;
 
           return CustomScrollView(
+            controller: _scrollController,
             slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    const SizedBox(height: 8),
+                    HeroMarquee(
+                      animals: provider.animals,
+                      featured: provider.featured,
+                    ),
+                  ],
+                ),
+              ),
               SliverToBoxAdapter(
                 child: Column(
                   children: [

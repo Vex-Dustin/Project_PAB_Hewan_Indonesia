@@ -34,6 +34,14 @@ class AnimalProvider extends ChangeNotifier {
   /// Nomor Pokédex = urutan hewan di animals.json (mulai dari 1).
   int numberOf(String id) => _numbers[id] ?? 0;
 
+  /// Hewan pilihan hari ini, berganti otomatis setiap hari.
+  Animal? get featured {
+    if (_animals.isEmpty) return null;
+    final now = DateTime.now();
+    final dayOfYear = now.difference(DateTime(now.year)).inDays;
+    return _animals[dayOfYear % _animals.length];
+  }
+
   static int _threatRank(String status) {
     switch (status) {
       case 'Kritis':
