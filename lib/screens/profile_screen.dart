@@ -7,6 +7,7 @@ import '../providers/nav_provider.dart';
 import '../providers/theme_provider.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/stat_card.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -70,7 +71,10 @@ class ProfileScreen extends StatelessWidget {
               name: user.name,
               bio: user.bio,
               avatarEmoji: user.avatarEmoji,
-              onEdit: () {}, // halaman Edit Profil dibuat di commit berikutnya
+              onEdit: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+              ),
             ),
             const SizedBox(height: 24),
             Row(

@@ -141,4 +141,22 @@ class AuthProvider extends ChangeNotifier {
     _user = null;
     notifyListeners();
   }
+
+  Future<void> updateProfile({
+    required String name,
+    required String bio,
+    required String avatarEmoji,
+  }) async {
+    final current = _user;
+    if (current == null) return;
+    final index = _users.indexWhere((u) => u['id'] == current.id);
+    if (index == -1) return;
+
+    _users[index]['name'] = name;
+    _users[index]['bio'] = bio;
+    _users[index]['avatarEmoji'] = avatarEmoji;
+    _user = AppUser.fromMap(_users[index]);
+    notifyListeners();
+    await _saveUsers();
+  }
 }
