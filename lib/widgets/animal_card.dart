@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/animal.dart';
+import '../providers/animal_provider.dart';
 import '../screens/detail_screen.dart';
 import '../utils/category_style.dart';
 import 'animal_circle.dart';
@@ -11,7 +13,9 @@ class AnimalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final number = context.read<AnimalProvider>().numberOf(animal.id);
     final style = categoryStyle(animal.category);
+    final formattedNum = 'No.${number.toString().padLeft(4, '0')}';
 
     return GestureDetector(
       onTap: () => Navigator.push(
@@ -28,8 +32,16 @@ class AnimalCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text(
+                    formattedNum,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

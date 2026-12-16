@@ -1,8 +1,15 @@
+import 'package:fauna_dex/providers/animal_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'screens/main_screen.dart';
 
 void main() {
-  runApp(const FaunaDexApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AnimalProvider()..loadAnimals(),
+      child: const FaunaDexApp(),
+    ),
+  );
 }
 
 class FaunaDexApp extends StatelessWidget {
