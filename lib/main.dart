@@ -4,6 +4,7 @@ import 'providers/animal_provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/favorite_provider.dart';
 import 'providers/nav_provider.dart';
+import 'providers/notes_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/auth_gate.dart';
 
@@ -17,11 +18,15 @@ void main() {
         ),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => NavProvider()),
-        // Favorit disimpan per akun: provider ini "mendengarkan" AuthProvider
-        // dan memuat ulang datanya saat akun berganti.
+        // Favorit dan catatan disimpan per akun: keduanya "mendengarkan"
+        // AuthProvider dan memuat ulang datanya saat akun berganti.
         ChangeNotifierProxyProvider<AuthProvider, FavoriteProvider>(
           create: (_) => FavoriteProvider(),
           update: (_, auth, favorite) => favorite!..bindUser(auth.user?.id),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, NotesProvider>(
+          create: (_) => NotesProvider(),
+          update: (_, auth, notes) => notes!..bindUser(auth.user?.id),
         ),
       ],
       child: const FaunaDexApp(),

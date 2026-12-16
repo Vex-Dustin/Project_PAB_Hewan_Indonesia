@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/animal.dart';
+import '../providers/favorite_provider.dart';
 import '../utils/category_style.dart';
 import '../widgets/animal_circle.dart';
 import '../widgets/conservation_badge.dart';
 import '../widgets/favorite_button.dart';
 import '../widgets/info_tile.dart';
+import '../widgets/note_section.dart';
 
 class DetailScreen extends StatelessWidget {
   final Animal animal;
@@ -133,8 +136,52 @@ class DetailScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 20),
+            _NoteArea(animal: animal),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Catatan hanya bisa ditulis untuk satwa yang sudah difavoritkan.
+class _NoteArea extends StatelessWidget {
+  final Animal animal;
+
+  const _NoteArea({required this.animal});
+
+  @override
+  Widget build(BuildContext context) {
+    final isFav = context.select<FavoriteProvider, bool>(
+      (f) => f.isFavorite(animal.id),
+    );
+
+    if (isFav) {
+      return SizedBox(
+        width: double.infinity,
+        child: NoteSection(animal: animal),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.grey.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.lock_outline, color: Colors.grey.shade600),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Favoritkan satwa ini (ikon hati di kanan atas) untuk menulis kesanmu saat menemukannya.',
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ),
+        ],
       ),
     );
   }
