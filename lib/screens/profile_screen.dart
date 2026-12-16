@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/animal_provider.dart';
+import '../providers/theme_provider.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/stat_card.dart';
 
@@ -7,6 +10,12 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+    final animalProvider = context.watch<AnimalProvider>();
+
+    final totalAnimals = animalProvider.animals.length;
+    final totalCategories = animalProvider.categories.length - 1;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -25,29 +34,41 @@ class ProfileScreen extends StatelessWidget {
               onEdit: () {},
             ),
             const SizedBox(height: 24),
-            const Row(
+            Row(
               children: [
                 StatCard(
                   label: 'Total Satwa',
-                  value: '5',
+                  value: '$totalAnimals',
                   icon: Icons.pets,
                   color: Colors.green,
                 ),
-                SizedBox(width: 10),
-                StatCard(
+                const SizedBox(width: 10),
+                const StatCard(
                   label: 'Difavoritkan',
                   value: '0',
                   icon: Icons.favorite,
                   color: Colors.redAccent,
                 ),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 StatCard(
                   label: 'Kategori',
-                  value: '3',
+                  value: '$totalCategories',
                   icon: Icons.category,
                   color: Colors.blueAccent,
                 ),
               ],
+            ),
+            const SizedBox(height: 24),
+            Card(
+              child: SwitchListTile(
+                secondary: Icon(
+                  themeProvider.isDarkMode ? Icons.dark_mode : Icons.light_mode,
+                ),
+                title: const Text('Mode Gelap (Dark Mode)'),
+                subtitle: const Text('Ubah tampilan aplikasi menjadi ramah mata'),
+                value: themeProvider.isDarkMode,
+                onChanged: themeProvider.toggleTheme,
+              ),
             ),
           ],
         ),

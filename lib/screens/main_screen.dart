@@ -1,30 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/nav_provider.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
-  @override
-  State<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends State<MainScreen> {
-  int _index = 0;
-
-  final List<Widget> _screens = const [
+  static const List<Widget> _screens = [
     HomeScreen(),
-    Center(child: Text('Favorit')), // nanti diganti Orang 3
+    Center(child: Text('Favorit')),
     ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
+    // Tab aktif sekarang disimpan di NavProvider, bukan setState.
+    final nav = context.watch<NavProvider>();
+
     return Scaffold(
-      body: _screens[_index],
+      body: _screens[nav.index],
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        selectedIndex: nav.index,
+        onDestinationSelected: nav.go,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.catching_pokemon_outlined),
