@@ -22,7 +22,10 @@ class AuthGate extends StatelessWidget {
       page = const LoginScreen(key: ValueKey('login'));
     }
 
-    return page;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 350),
+      child: page,
+    );
   }
 }
 

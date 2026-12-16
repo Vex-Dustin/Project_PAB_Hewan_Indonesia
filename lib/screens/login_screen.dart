@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/motion.dart';
 import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -62,67 +63,78 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Center(child: AppLogo(height: 96)),
-                    const SizedBox(height: 24),
-                    Column(
-                      children: [
-                        Text(
-                          'Selamat datang kembali',
-                          style: theme.textTheme.headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Masuk untuk menyimpan satwa favorit dan catatanmu',
-                          style: TextStyle(color: Colors.grey.shade600),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                    const FadeSlideIn(
+                      child: Center(child: AppLogo(height: 96)),
                     ),
                     const SizedBox(height: 24),
-                    TextFormField(
-                      controller: _emailCtrl,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        prefixIcon: Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 120),
+                      child: Column(
+                        children: [
+                          Text(
+                            'Selamat datang kembali',
+                            style: theme.textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Masuk untuk menyimpan satwa favorit dan catatanmu',
+                            style: TextStyle(color: Colors.grey.shade600),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
-                      validator: (v) {
-                        final value = (v ?? '').trim();
-                        if (value.isEmpty) return 'Email wajib diisi';
-                        if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                            .hasMatch(value)) {
-                          return 'Format email tidak valid';
-                        }
-                        return null;
-                      },
+                    ),
+                    const SizedBox(height: 24),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 200),
+                      child: TextFormField(
+                        controller: _emailCtrl,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(
+                          labelText: 'Email',
+                          prefixIcon: Icon(Icons.email_outlined),
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (v) {
+                          final value = (v ?? '').trim();
+                          if (value.isEmpty) return 'Email wajib diisi';
+                          if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                              .hasMatch(value)) {
+                            return 'Format email tidak valid';
+                          }
+                          return null;
+                        },
+                      ),
                     ),
                     const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _passCtrl,
-                      obscureText: _hidePass,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        labelText: 'Kata sandi',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _hidePass
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 280),
+                      child: TextFormField(
+                        controller: _passCtrl,
+                        obscureText: _hidePass,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _submit(),
+                        decoration: InputDecoration(
+                          labelText: 'Kata sandi',
+                          prefixIcon: const Icon(Icons.lock_outline),
+                          border: const OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _hidePass
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                            onPressed: () =>
+                                setState(() => _hidePass = !_hidePass),
                           ),
-                          onPressed: () =>
-                              setState(() => _hidePass = !_hidePass),
                         ),
+                        validator: (v) => (v ?? '').isEmpty
+                            ? 'Kata sandi wajib diisi'
+                            : null,
                       ),
-                      validator: (v) => (v ?? '').isEmpty
-                          ? 'Kata sandi wajib diisi'
-                          : null,
                     ),
                     AnimatedSize(
                       duration: const Duration(milliseconds: 200),
@@ -148,25 +160,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _loading ? null : _submit,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(50),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 360),
+                      child: FilledButton(
+                        onPressed: _loading ? null : _submit,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(50),
+                        ),
+                        child: _loading
+                            ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child:
+                          CircularProgressIndicator(strokeWidth: 2),
+                        )
+                            : const Text('Masuk'),
                       ),
-                      child: _loading
-                          ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child:
-                        CircularProgressIndicator(strokeWidth: 2),
-                      )
-                          : const Text('Masuk'),
                     ),
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () => Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => const SignUpScreen()),
+                        fadeSlideRoute(const SignUpScreen()),
                       ),
                       child: const Text('Belum punya akun? Daftar'),
                     ),

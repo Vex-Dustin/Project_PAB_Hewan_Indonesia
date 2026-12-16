@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/motion.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -74,85 +75,102 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Center(child: AppLogo(height: 80)),
+                    const FadeSlideIn(
+                      child: Center(child: AppLogo(height: 80)),
+                    ),
                     const SizedBox(height: 16),
-                    Text(
-                      'Buat akun penjelajah',
-                      style: theme.textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                      textAlign: TextAlign.center,
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 100),
+                      child: Text(
+                        'Buat akun penjelajah',
+                        style: theme.textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                     const SizedBox(height: 20),
-                    TextFormField(
-                      controller: _nameCtrl,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Nama',
-                        prefixIcon: Icon(Icons.person_outline),
-                        border: OutlineInputBorder(),
-                      ),
-                      validator: (v) => (v ?? '').trim().length < 2
-                          ? 'Nama minimal 2 karakter'
-                          : null,
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _emailCtrl,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        prefixIcon: Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(),
-                      ),
-                      validator: (v) {
-                        final value = (v ?? '').trim();
-                        if (value.isEmpty) return 'Email wajib diisi';
-                        if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                            .hasMatch(value)) {
-                          return 'Format email tidak valid';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _passCtrl,
-                      obscureText: _hidePass,
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: 'Kata sandi (min. 6 karakter)',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _hidePass
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                          onPressed: () =>
-                              setState(() => _hidePass = !_hidePass),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 160),
+                      child: TextFormField(
+                        controller: _nameCtrl,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(
+                          labelText: 'Nama',
+                          prefixIcon: Icon(Icons.person_outline),
+                          border: OutlineInputBorder(),
                         ),
+                        validator: (v) => (v ?? '').trim().length < 2
+                            ? 'Nama minimal 2 karakter'
+                            : null,
                       ),
-                      validator: (v) => (v ?? '').length < 6
-                          ? 'Kata sandi minimal 6 karakter'
-                          : null,
                     ),
                     const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _confirmCtrl,
-                      obscureText: _hidePass,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _submit(),
-                      decoration: const InputDecoration(
-                        labelText: 'Ulangi kata sandi',
-                        prefixIcon: Icon(Icons.lock_reset_outlined),
-                        border: OutlineInputBorder(),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 220),
+                      child: TextFormField(
+                        controller: _emailCtrl,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(
+                          labelText: 'Email',
+                          prefixIcon: Icon(Icons.email_outlined),
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (v) {
+                          final value = (v ?? '').trim();
+                          if (value.isEmpty) return 'Email wajib diisi';
+                          if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                              .hasMatch(value)) {
+                            return 'Format email tidak valid';
+                          }
+                          return null;
+                        },
                       ),
-                      validator: (v) => v != _passCtrl.text
-                          ? 'Kata sandi tidak sama'
-                          : null,
+                    ),
+                    const SizedBox(height: 14),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 280),
+                      child: TextFormField(
+                        controller: _passCtrl,
+                        obscureText: _hidePass,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                          labelText: 'Kata sandi (min. 6 karakter)',
+                          prefixIcon: const Icon(Icons.lock_outline),
+                          border: const OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _hidePass
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                            onPressed: () =>
+                                setState(() => _hidePass = !_hidePass),
+                          ),
+                        ),
+                        validator: (v) => (v ?? '').length < 6
+                            ? 'Kata sandi minimal 6 karakter'
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 340),
+                      child: TextFormField(
+                        controller: _confirmCtrl,
+                        obscureText: _hidePass,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _submit(),
+                        decoration: const InputDecoration(
+                          labelText: 'Ulangi kata sandi',
+                          prefixIcon: Icon(Icons.lock_reset_outlined),
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (v) => v != _passCtrl.text
+                            ? 'Kata sandi tidak sama'
+                            : null,
+                      ),
                     ),
                     AnimatedSize(
                       duration: const Duration(milliseconds: 200),
@@ -178,19 +196,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _loading ? null : _submit,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(50),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 400),
+                      child: FilledButton(
+                        onPressed: _loading ? null : _submit,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(50),
+                        ),
+                        child: _loading
+                            ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child:
+                          CircularProgressIndicator(strokeWidth: 2),
+                        )
+                            : const Text('Daftar'),
                       ),
-                      child: _loading
-                          ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child:
-                        CircularProgressIndicator(strokeWidth: 2),
-                      )
-                          : const Text('Daftar'),
                     ),
                     const SizedBox(height: 8),
                     TextButton(
